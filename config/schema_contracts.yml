@@ -9,7 +9,6 @@ datasets:
       property_id: "string"
       property_name: "string"
       sub_category: "string"
-      domain_url: "string"
 
   raw_comscore_geography:
     source_file: "raw_comscore_geography.csv"
@@ -74,4 +73,3 @@ datasets:
       machine_id: "string"
       property_id: "string"
       geo_id: "string"
-      domain_url: "string"
