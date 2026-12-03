@@ -42,13 +42,22 @@ datasets:
       property_id: "silver_properties.property_id"
       geo_id: "silver_geography.geo_id"
       platform_id: "silver_platforms.platform_id"
-    required_columns:
+    source_columns:
       report_period: "string"
+      property_id: "string"
+      geo_id: "string"
+      platform_id: "string"
+      unique_visitors_000s: "string"
+      total_visits_000s: "string"
+      reach_pct: "string"
+    silver_columns:
+      report_month: "date"
       property_id: "string"
       geo_id: "string"
       platform_id: "string"
       unique_visitors_000s: "double"
       total_visits_000s: "double"
+      total_minutes_000s: "double"
       reach_pct: "double"
 
   raw_comscore_panel_sessions:
@@ -60,9 +69,9 @@ datasets:
     foreign_keys:
       property_id: "silver_properties.property_id"
       geo_id: "silver_geography.geo_id"
-      platform_id: "silver_platforms.platform_id"
     required_columns:
       session_id: "string"
+      machine_id: "string"
       property_id: "string"
       geo_id: "string"
-      platform_id: "string"
+      domain_url: "string"
