@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
 from tenetic.transformations.gold.dim_property import build_dim_property
 from tenetic.transformations.gold.dim_geography import build_dim_geography
 from tenetic.transformations.gold.dim_platform import build_dim_platform
