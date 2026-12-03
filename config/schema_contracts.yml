@@ -1,0 +1,68 @@
+datasets:
+  raw_comscore_properties:
+    source_file: "raw_comscore_properties.csv"
+    bronze_table: "bronze_properties"
+    silver_table: "silver_properties"
+    primary_key: ["property_id"]
+    grain: "One row per digital media property"
+    required_columns:
+      property_id: "string"
+      property_name: "string"
+      sub_category: "string"
+      domain_url: "string"
+
+  raw_comscore_geography:
+    source_file: "raw_comscore_geography.csv"
+    bronze_table: "bronze_geography"
+    silver_table: "silver_geography"
+    primary_key: ["geo_id"]
+    grain: "One row per geographic market/region"
+    required_columns:
+      geo_id: "string"
+      country: "string"
+      region: "string"
+
+  raw_comscore_platforms:
+    source_file: "raw_comscore_platforms.csv"
+    bronze_table: "bronze_platforms"
+    silver_table: "silver_platforms"
+    primary_key: ["platform_id"]
+    grain: "One row per device/platform classification"
+    required_columns:
+      platform_id: "string"
+      platform_name: "string"
+
+  raw_comscore_audience_monthly:
+    source_file: "raw_comscore_audience_monthly.csv"
+    bronze_table: "bronze_audience_monthly"
+    silver_table: "silver_audience_monthly"
+    primary_key: ["report_month", "property_id", "geo_id", "platform_id"]
+    grain: "Monthly unique audience & reach metrics per property, geography, and platform"
+    foreign_keys:
+      property_id: "silver_properties.property_id"
+      geo_id: "silver_geography.geo_id"
+      platform_id: "silver_platforms.platform_id"
+    required_columns:
+      report_period: "string"
+      property_id: "string"
+      geo_id: "string"
+      platform_id: "string"
+      unique_visitors_000s: "double"
+      total_visits_000s: "double"
+      reach_pct: "double"
+
+  raw_comscore_panel_sessions:
+    source_file: "raw_comscore_panel_sessions.csv"
+    bronze_table: "bronze_panel_sessions"
+    silver_table: "silver_panel_sessions"
+    primary_key: ["session_id"]
+    grain: "Individual panelist session event"
+    foreign_keys:
+      property_id: "silver_properties.property_id"
+      geo_id: "silver_geography.geo_id"
+      platform_id: "silver_platforms.platform_id"
+    required_columns:
+      session_id: "string"
+      property_id: "string"
+      geo_id: "string"
+      platform_id: "string"
