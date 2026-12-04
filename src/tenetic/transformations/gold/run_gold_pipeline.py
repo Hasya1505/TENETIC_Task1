@@ -1,29 +1,23 @@
-import sys
 from pathlib import Path
+import runpy
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+GOLD_DIR = Path("/Workspace/Users/studyfor1505@gmail.com/TENETIC_Task1/src/tenetic/transformations/gold")
 
-from tenetic.transformations.gold.dim_property import build_dim_property
-from tenetic.transformations.gold.dim_geography import build_dim_geography
-from tenetic.transformations.gold.dim_platform import build_dim_platform
-from tenetic.transformations.gold.dim_date import build_dim_date
-from tenetic.transformations.gold.fact_audience_monthly import build_fact_audience_monthly
-from tenetic.transformations.gold.agg_property_kpis import build_agg_property_kpis
+GOLD_SCRIPTS = [
+    "dim_property.py",
+    "dim_geography.py",
+    "dim_platform.py",
+    "dim_date.py",
+    "fact_audience_monthly.py",
+    "agg_property_kpis.py",
+]
 
 
 def run_all_gold() -> None:
-    print("1/6 Building dim_property...")
-    build_dim_property()
-    print("2/6 Building dim_geography...")
-    build_dim_geography()
-    print("3/6 Building dim_platform...")
-    build_dim_platform()
-    print("4/6 Building dim_date...")
-    build_dim_date()
-    print("5/6 Building fact_audience_monthly...")
-    build_fact_audience_monthly()
-    print("6/6 Building agg_property_kpis...")
-    build_agg_property_kpis()
+    for script_name in GOLD_SCRIPTS:
+        script_path = GOLD_DIR / script_name
+        print(f"Running {script_path}...")
+        runpy.run_path(str(script_path), run_name="__main__")
     print("Gold star schema & KPIs built successfully.")
 
 

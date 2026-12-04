@@ -1,15 +1,14 @@
-import sys
 from pathlib import Path
+import runpy
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tenetic.transformations.silver.clean_audience import clean_audience_monthly
-from tenetic.transformations.silver.clean_sessions import clean_panel_sessions
+SILVER_DIR = Path("/Workspace/Users/studyfor1505@gmail.com/TENETIC_Task1/src/tenetic/transformations/silver")
 
 
 def run_all_silver_facts() -> None:
-    print("Starting Silver fact & session transformations...")
-    clean_audience_monthly()
-    clean_panel_sessions()
+    for script_name in ["clean_audience.py", "clean_sessions.py"]:
+        script_path = SILVER_DIR / script_name
+        print(f"Running {script_path}...")
+        runpy.run_path(str(script_path), run_name="__main__")
     print("Completed all Silver fact & session transformations.")
 
 
