@@ -1,0 +1,47 @@
+resources:
+  jobs:
+    tenetic_comscore_medallion_etl:
+      name: tenetic-comscore-medallion-etl
+      tasks:
+        - task_key: 01_ingest_bronze
+          spark_python_task:
+            python_file: /Workspace/Users/studyfor1505@gmail.com/TENETIC_Task1/src/tenetic/ingestion/load_raw_to_bronze.py
+          environment_key: Default
+        - task_key: 02_clean_silver_dims
+          depends_on:
+            - task_key: 01_ingest_bronze
+          spark_python_task:
+            python_file: /Workspace/Users/studyfor1505@gmail.com/TENETIC_Task1/src/tenetic/transformations/silver/clean_dimensions.py
+          environment_key: Default
+        - task_key: 03_clean_silver_facts
+          depends_on:
+            - task_key: 02_clean_silver_dims
+          spark_python_task:
+            python_file: /Workspace/Users/studyfor1505@gmail.com/TENETIC_Task1/src/tenetic/transformations/silver/run_silver_facts.py
+          environment_key: Default
+        - task_key: 04_silver_dq_gate
+          depends_on:
+            - task_key: 03_clean_silver_facts
+          spark_python_task:
+            python_file: /Workspace/Users/studyfor1505@gmail.com/TENETIC_Task1/src/tenetic/quality/data_quality_checks.py
+          environment_key: Default
+        - task_key: 05_build_gold_star_schema
+          depends_on:
+            - task_key: 04_silver_dq_gate
+          spark_python_task:
+            python_file: /Workspace/Users/studyfor1505@gmail.com/TENETIC_Task1/src/tenetic/transformations/gold/run_gold_pipeline.py
+          environment_key: Default
+        - task_key: 06_apply_uc_governance
+          depends_on:
+            - task_key: 05_build_gold_star_schema
+          spark_python_task:
+            python_file: /Workspace/Users/studyfor1505@gmail.com/TENETIC_Task1/src/tenetic/governance/apply_uc_metadata.py
+          environment_key: Default
+      queue:
+        enabled: true
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "6"
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/studyfor1505@gmail.com
