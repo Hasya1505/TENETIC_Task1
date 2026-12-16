@@ -13,10 +13,10 @@ PLATINUM_CHECKS = {
         "date_key", "country_code", "property_id", "unique_visitors_000s", "reach_pct"
     ],
     "workspace.tenetic_platinum.plat_category_benchmarks": [
-        "date_key", "category", "property_id", "country_code", "unique_visitors_000s"
+        "date_key", "sub_category", "property_id", "country_code", "unique_visitors_000s"
     ],
     "workspace.tenetic_platinum.plat_content_engagement": [
-        "date_key", "property_id", "platform_name", "total_minutes_000s", "minutes_per_visitor"
+        "date_key", "property_id", "platform_name", "total_visits_000s", "avg_visits_per_visitor"
     ],
 }
 

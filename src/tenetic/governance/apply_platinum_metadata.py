@@ -1,5 +1,13 @@
 from pyspark.sql import SparkSession
 
+REQUIRED_TABLES = [
+    "workspace.tenetic_platinum.plat_executive_kpis",
+    "workspace.tenetic_platinum.plat_platform_performance",
+    "workspace.tenetic_platinum.plat_regional_audience",
+    "workspace.tenetic_platinum.plat_category_benchmarks",
+    "workspace.tenetic_platinum.plat_content_engagement",
+]
+
 STATEMENTS = [
     """
     COMMENT ON TABLE workspace.tenetic_platinum.plat_executive_kpis IS
@@ -31,17 +39,24 @@ STATEMENTS = [
     """,
     """
     COMMENT ON TABLE workspace.tenetic_platinum.plat_category_benchmarks IS
-    'Industry vertical (category, sub_category) and parent-entity audience benchmarks across countries, pre-filtered to Total Digital.'
+    'Industry vertical (sub_category) audience benchmarks across countries, pre-filtered to Total Digital.'
     """,
     """
     COMMENT ON TABLE workspace.tenetic_platinum.plat_content_engagement IS
-    'Content stickiness and session depth metrics including total minutes (000s), page views (000s), visits per visitor, and minutes per visitor.'
+    'Content stickiness and session depth metrics including total visits (000s), visits per visitor, and reach %.'
     """,
 ]
 
 
 def main() -> None:
     spark = SparkSession.builder.appName("Apply-Tenetic-Platinum-Metadata").getOrCreate()
+
+    missing = [t for t in REQUIRED_TABLES if not spark.catalog.tableExists(t)]
+    if missing:
+        raise RuntimeError(
+            f"Run 07_build_platinum_serving first. Missing tables: {', '.join(missing)}"
+        )
+
     for stmt in STATEMENTS:
         spark.sql(stmt.strip())
     print("Applied Unity Catalog governance metadata to all 5 Platinum tables.")
